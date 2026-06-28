@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — 03 Pixel Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#2A2832;
+    --charcoal-2:#34323d;
+    --cream:#FFF8EC;
+    --paper:#FFFCF6;
+    --gold:#F2B33C;
+    --gold-deep:#D9941E;
+    --coral:#FFCB66;
+    --teal:#B97A1F;
+    --purple:#8A8790;
+    --ink:#3F3E42;
+    --bg:#15141A;
+    --surface:#1F1E24;
+    --text:#F4EFE3;
+    --muted:#A6A1AC;
+    --line:rgba(244,239,227,0.12);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(21,20,26,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{height:38px;width:auto;}
+  .brand span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;}
+  .navlinks{display:flex;gap:30px;font-weight:600;font-size:0.95rem;}
+  .navlinks a{position:relative;padding:4px 0;color:var(--text);}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--gold);transition:width .25s ease;
+  }
+  .navlinks a:hover::after,.navlinks a.active::after{width:100%;}
+  .nav-cta{
+    background:var(--gold);color:var(--charcoal);padding:10px 20px;border-radius:100px;
+    font-weight:700;font-size:0.9rem;
+  }
+  .nav-cta:hover{background:var(--gold-deep);}
+  @media(max-width:760px){.navlinks{display:none;}}
+
+  /* ---------- PAGE HERO ---------- */
+  .page-hero{
+    padding:80px 0 60px;
+    background:
+      radial-gradient(circle at 90% 0%, rgba(242,179,60,0.15), transparent 45%),
+      radial-gradient(circle at 10% 100%, rgba(217,148,30,0.10), transparent 45%),
+      var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--gold-deep);background:rgba(242,179,60,0.16);
+    padding:7px 14px;border-radius:100px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);}
+  .page-hero h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.06;font-weight:700;}
+  .page-hero h1 .accent{color:var(--coral);}
+  .page-hero p.lead{margin-top:18px;font-size:1.1rem;color:var(--muted);max-width:520px;line-height:1.6;}
+
+  /* ---------- TAB BAR ---------- */
+  .tab-bar{
+    padding:0;
+    border-bottom:1px solid var(--line);
+    background:var(--bg);
+    position:sticky;top:65px;z-index:40;
+  }
+  .tab-inner{
+    display:flex;gap:0;max-width:1180px;margin:0 auto;padding:0 28px;
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .tab-inner::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    position:relative;padding:18px 28px 16px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.95rem;
+    color:var(--muted);border:none;background:none;cursor:pointer;white-space:nowrap;
+    transition:color .2s ease;
+  }
+  .tab-btn::after{
+    content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
+    background:var(--gold);border-radius:2px 2px 0 0;
+    transform:scaleX(0);transition:transform .2s ease;
+  }
+  .tab-btn.active{color:var(--text);}
+  .tab-btn.active::after{transform:scaleX(1);}
+  .tab-btn:hover{color:var(--text);}
+  .tab-icon{margin-right:8px;display:inline-flex;align-items:center;vertical-align:middle;}
+
+  /* ---------- SECTION CONTAINER ---------- */
+  .port-section{padding:72px 0 80px;display:none;}
+  .port-section.visible{display:block;}
+
+  .section-intro{margin-bottom:48px;}
+  .kicker{
+    font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:10px;display:block;
+  }
+  .section-intro h2{font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:700;line-height:1.15;margin-bottom:12px;}
+  .section-intro p{color:var(--muted);font-size:1rem;line-height:1.65;max-width:560px;}
+
+  /* ---------- GRID ---------- */
+  .port-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .port-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .port-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,0.45);}
+
+  /* placeholder thumbnail */
+  .thumb{
+    aspect-ratio:4/3;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  /* Instagram 1080×1350 = 4:5 */
+  .thumb.thumb-insta{aspect-ratio:4/5;}
+  /* 9:16 vertical video */
+  .thumb.thumb-reel{aspect-ratio:9/16;}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%;}
+  .thumb-label{
+    position:relative;z-index:2;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;
+    color:rgba(255,255,255,0.18);letter-spacing:0.05em;
+  }
+
+  /* video cards get a play icon overlay */
+  .play-badge{
+    position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;
+    opacity:0;transition:opacity .2s ease;
+  }
+  .port-card:hover .play-badge{opacity:1;}
+  .play-badge span{
+    width:52px;height:52px;border-radius:50%;background:rgba(242,179,60,0.9);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;box-shadow:0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .card-body{padding:22px 24px 26px;}
+  .card-tag{
+    display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.07em;
+    text-transform:uppercase;padding:4px 11px;border-radius:100px;margin-bottom:10px;
+  }
+  .tag-graphic{background:rgba(242,179,60,0.18);color:var(--gold);}
+  .tag-video{background:rgba(255,107,91,0.18);color:#FF8A75;}
+  .tag-ui{background:rgba(33,182,168,0.18);color:#4ECDC4;}
+
+  .card-body h3{font-size:1.05rem;font-weight:700;margin-bottom:6px;color:var(--text);}
+  .card-body p{margin:0;font-size:0.88rem;color:var(--muted);line-height:1.55;}
+
+  /* top accent bar per category */
+  .accent-bar{height:4px;width:100%;}
+  .bar-graphic{background:linear-gradient(90deg,var(--gold),var(--coral));}
+  .bar-video{background:linear-gradient(90deg,#FF8A75,#FF5252);}
+  .bar-ui{background:linear-gradient(90deg,#4ECDC4,var(--teal));}
+
+  /* ---------- FEATURED (wide) CARD ---------- */
+  .port-grid .wide{grid-column:span 2;}
+
+  /* ---------- CTA STRIP ---------- */
+  .cta{
+    background:linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    padding:80px 0;text-align:center;color:var(--ink);
+  }
+  .cta h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;max-width:680px;margin:0 auto;}
+  .cta p{margin-top:14px;font-size:1.05rem;opacity:0.85;}
+  .btn-primary{
+    background:var(--charcoal);color:var(--cream);padding:15px 28px;border-radius:100px;
+    font-weight:700;display:inline-flex;align-items:center;gap:8px;margin-top:30px;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{background:#000;transform:translateY(-2px);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:rgba(255,248,236,0.6);padding:40px 0;font-size:0.9rem;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .foot-brand{display:flex;align-items:center;gap:10px;color:var(--cream);font-weight:700;}
+  .foot-brand img{height:30px;}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a:hover{color:var(--gold);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:920px){
+    .port-grid{grid-template-columns:repeat(2,1fr);}
+    .port-grid .wide{grid-column:span 1;}
+  }
+  @media(max-width:580px){
+    .port-grid{grid-template-columns:1fr;}
+    .tab-btn{padding:16px 18px 14px;font-size:0.88rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <nav>
+    <div class="brand">
+      <img src="logo.png" alt="03 Pixel Studio logo">
+    </div>
+    <div class="navlinks">
+      <a href="index.html#services">Services</a>
+      <a href="portfolio.html" class="active">Portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a href="index.html#contact" class="nav-cta">Start a project</a>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span> Our Work</div>
+    <h1>Built with <span class="accent">intention.</span><br>Crafted to convert.</h1>
+    <p class="lead">Browse through our graphic design, video production, and UI/UX work — each project a piece of the 360° picture.</p>
+  </div>
+</section>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <div class="tab-inner">
+    <button class="tab-btn active" data-tab="graphic"><span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c.55 0 1-.45 1-1 0-.26-.1-.5-.26-.68-.16-.19-.25-.43-.25-.68 0-.55.45-1 1-1h1.18c1.84 0 3.32-1.48 3.32-3.32 0-3.86-3.58-6.32-8-6.32zM6.5 13c-.83 0-1.5-.67-1.5-1.5S5.67 10 6.5 10s1.5.67 1.5 1.5S7.33 13 6.5 13zm3-4C8.67 9 8 8.33 8 7.5S8.67 6 9.5 6s1.5.67 1.5 1.5S10.33 9 9.5 9zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 10 17.5 10s1.5.67 1.5 1.5S18.33 13 17.5 13z" fill="currentColor"/></svg></span> Graphic Work</button>
+    <button class="tab-btn" data-tab="video"><span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="5" width="15" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M17 9.5L22 7v10l-5-2.5V9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><polygon points="8,9 8,15 13,12" fill="currentColor" opacity="0.55"/></svg></span> Video Work</button>
+    <button class="tab-btn" data-tab="ui"><span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="3" width="20" height="15" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5.5" y="7" width="5" height="4" rx="1" fill="currentColor" opacity="0.45"/><rect x="12.5" y="7" width="6" height="1.5" rx="0.75" fill="currentColor" opacity="0.45"/><rect x="12.5" y="10" width="4" height="1.5" rx="0.75" fill="currentColor" opacity="0.35"/></svg></span> UI Work</button>
+  </div>
+</div>
+
+<!-- ======== GRAPHIC WORK ======== -->
+<section class="port-section visible" id="tab-graphic">
+  <div class="wrap">
+    <div class="section-intro">
+      <span class="kicker">Graphic Design</span>
+      <h2>Visual identity that holds up everywhere.</h2>
+      <p>From brand logos to social creatives and print collateral — every pixel purposeful.</p>
+    </div>
+    <div class="port-grid">
+
+      <!-- Card 1 — Featured wide -->
+      <div class="port-card wide">
+        <div class="accent-bar bar-graphic"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 800 400" xmlns="" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="400" fill="#2A2832"/>
+            <rect x="0" y="0" width="800" height="400" fill="url(#gfeat)"/>
+            <defs>
+              <radialGradient id="gfeat" cx="30%" cy="50%" r="70%">
+                <stop offset="0%" stop-color="#F2B33C" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#15141A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- abstract geometry -->
+            
+          </svg>
+          <span class="thumb-label"> <img src="1.png" alt="descriptive text"></span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-graphic">Brand Identity</span>
+          <h3>Full Brand System — Solvian</h3>
+          <p>Logo suite, color palette, typography scale and brand guidelines delivered as a complete kit.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 — Instagram 1080×1350 (4:5) -->
+      <div class="port-card">
+        <div class="accent-bar bar-graphic"></div>
+        <div class="thumb thumb-insta">
+          
+          <span class="thumb-label"><img src="2.png" alt="descriptive text"></span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-graphic">Social Media</span>
+          <h3>Instagram Content Pack</h3>
+          <p>30-post template set designed for Reels covers, carousels and stories.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="port-card">
+        <div class="accent-bar bar-graphic"></div>
+        <div class="thumb">
+          <span class="thumb-label"><img src="3.png" alt="descriptive text"></span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-graphic">Print</span>
+          <h3>Packaging Redesign</h3>
+          <p>Product packaging with dieline, mockups and print-ready files.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="port-card">
+        <div class="accent-bar bar-graphic"></div>
+        <div class="thumb">
+          
+          <span class="thumb-label"><img src="4.png" alt="descriptive text"></span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-graphic">Advertising</span>
+          <h3>Digital Ad Creatives</h3>
+          <p>Meta and Google display ads across all standard sizes with A/B variants.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="port-card">
+        <div class="accent-bar bar-graphic"></div>
+        <div class="thumb">
+          
+          <span class="thumb-label"><img src="5.png" alt="descriptive text"></span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-graphic">Brand Identity</span>
+          <h3>Logo Redesign — Spotify</h3>
+          <p>Mark, wordmark and icon variants with light/dark mode adaptations.</p>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ======== VIDEO WORK ======== -->
+<section class="port-section" id="tab-video">
+  <div class="wrap">
+    <div class="section-intro">
+      <span class="kicker">Video Production</span>
+      <h2>Motion that makes people stop scrolling.</h2>
+      <p>Brand films, social reels, product videos and ad campaigns — shot, edited and delivered.</p>
+    </div>
+    <div class="port-grid">
+
+      <!-- Card 1 — Featured wide -->
+      <div class="port-card wide">
+        <div class="accent-bar bar-video"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="400" fill="#1F1E24"/>
+            <defs>
+              <radialGradient id="vfeat" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#FF8A75" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#15141A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="400" fill="url(#vfeat)"/>
+            <!-- film strip lines -->
+            <rect x="0" y="0" width="800" height="400" fill="none" stroke="rgba(255,138,117,0.08)" stroke-width="40"/>
+            <rect x="30" y="30" width="60" height="40" rx="3" fill="rgba(255,138,117,0.12)" stroke="rgba(255,138,117,0.2)" stroke-width="1"/>
+            <rect x="30" y="330" width="60" height="40" rx="3" fill="rgba(255,138,117,0.12)" stroke="rgba(255,138,117,0.2)" stroke-width="1"/>
+            <rect x="710" y="30" width="60" height="40" rx="3" fill="rgba(255,138,117,0.12)" stroke="rgba(255,138,117,0.2)" stroke-width="1"/>
+            <rect x="710" y="330" width="60" height="40" rx="3" fill="rgba(255,138,117,0.12)" stroke="rgba(255,138,117,0.2)" stroke-width="1"/>
+          </svg>
+          <span class="thumb-label"><video width="740.4" height="555.3" controls>
+  <source src="invite.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video></span>
+          
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-video">Brand Film</span>
+          <h3>Hero Brand Video — Client Name</h3>
+          <p>90-second brand story film used across website, YouTube pre-roll and social channels.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 — 9:16 vertical -->
+      <div class="port-card">
+        <div class="accent-bar bar-video"></div>
+        <div class="thumb thumb-reel">
+          
+          <span class="thumb-label"><video width="358.4" height="637.15" controls>
+  <source src="ai podcast.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video></span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-video">Reels / Shorts</span>
+          <h3>Social Reel Pack</h3>
+          <p>Series of 15–30 second vertical reels for Instagram and YouTube Shorts.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 — 9:16 vertical -->
+      <div class="port-card">
+        <div class="accent-bar bar-video"></div>
+        <div class="thumb thumb-reel">
+          
+          <span class="thumb-label"><video width="358.4" height="637.15" controls>
+  <source src="carndrive.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video></span>
+          
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-video">Product Video</span>
+          <h3>Product Launch Video</h3>
+          <p>Showcase video with motion graphics, voiceover and sound design.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 — 9:16 vertical -->
+      <div class="port-card">
+        <div class="accent-bar bar-video"></div>
+        <div class="thumb thumb-reel">
+          
+          <span class="thumb-label"><video width="358.4" height="637.15" controls>
+  <source src="1920x1080.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video></span>
+         
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-video">Ad Campaign</span>
+          <h3>YouTube Pre-roll Campaign</h3>
+          <p>6s and 15s skippable ad variants with localized copy for two markets.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 — 9:16 vertical -->
+      <div class="port-card">
+        <div class="accent-bar bar-video"></div>
+        <div class="thumb thumb-reel">
+         
+          <span class="thumb-label"><video width="358.4" height="637.15" controls>
+  <source src="us video.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video></span>
+      
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-video">Motion Graphics</span>
+          <h3>Animated Explainer</h3>
+          <p>2-minute animated explainer covering product features with custom illustration.</p>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ======== UI WORK ======== -->
+<section class="port-section" id="tab-ui">
+  <div class="wrap">
+    <div class="section-intro">
+      <span class="kicker">UI / UX Design</span>
+      <h2>Interfaces that feel as good as they look.</h2>
+      <p>Web and app interfaces designed for clarity, speed and conversion — from wireframe to handoff.</p>
+    </div>
+    <div class="port-grid">
+
+      <!-- Card 1 — Featured wide -->
+      <div class="port-card wide">
+        <div class="accent-bar bar-ui"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="800" height="400" fill="#1F1E24"/>
+            <defs>
+              <radialGradient id="uifeat" cx="70%" cy="30%" r="60%">
+                <stop offset="0%" stop-color="#4ECDC4" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#15141A" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="800" height="400" fill="url(#uifeat)"/>
+            <!-- browser mockup -->
+            <rect x="80" y="60" width="640" height="280" rx="10" fill="#2A2832" stroke="rgba(78,205,196,0.2)" stroke-width="1.5"/>
+            <rect x="80" y="60" width="640" height="38" rx="10" fill="#34323d"/>
+            <rect x="80" y="88" width="640" height="10" rx="0" fill="#34323d"/>
+            <circle cx="104" cy="79" r="6" fill="rgba(255,82,82,0.5)"/>
+            <circle cx="124" cy="79" r="6" fill="rgba(255,189,46,0.5)"/>
+            <circle cx="144" cy="79" r="6" fill="rgba(78,205,196,0.5)"/>
+            <rect x="200" y="70" width="320" height="18" rx="9" fill="rgba(244,239,227,0.07)"/>
+            <!-- page content lines -->
+            <rect x="110" y="115" width="580" height="18" rx="3" fill="rgba(78,205,196,0.12)"/>
+            <rect x="110" y="144" width="400" height="12" rx="3" fill="rgba(244,239,227,0.07)"/>
+            <rect x="110" y="165" width="340" height="12" rx="3" fill="rgba(244,239,227,0.05)"/>
+            <rect x="110" y="196" width="180" height="38" rx="8" fill="rgba(78,205,196,0.25)"/>
+            <rect x="110" y="250" width="260" height="12" rx="3" fill="rgba(244,239,227,0.06)"/>
+            <rect x="490" y="115" width="170" height="200" rx="8" fill="rgba(78,205,196,0.07)" stroke="rgba(78,205,196,0.15)" stroke-width="1"/>
+          </svg>
+          <span class="thumb-label">Your design here</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-ui">Web Design</span>
+          <h3>SaaS Dashboard — Client Name</h3>
+          <p>Full product UI for a B2B analytics dashboard — information architecture, component library and Figma handoff.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="port-card">
+        <div class="accent-bar bar-ui"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#2A2832"/>
+            <!-- phone mockup -->
+            <rect x="150" y="20" width="100" height="260" rx="14" fill="#1F1E24" stroke="rgba(78,205,196,0.25)" stroke-width="1.5"/>
+            <rect x="165" y="40" width="70" height="220" rx="6" fill="#34323d"/>
+            <rect x="172" y="50" width="56" height="10" rx="3" fill="rgba(78,205,196,0.3)"/>
+            <rect x="172" y="68" width="40" height="8" rx="3" fill="rgba(244,239,227,0.1)"/>
+            <rect x="172" y="82" width="50" height="8" rx="3" fill="rgba(244,239,227,0.07)"/>
+            <rect x="172" y="100" width="56" height="28" rx="6" fill="rgba(78,205,196,0.2)"/>
+            <circle cx="155" cy="280" r="5" fill="rgba(244,239,227,0.15)"/>
+          </svg>
+          <span class="thumb-label">Your design here</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-ui">Mobile App</span>
+          <h3>E-commerce App UI</h3>
+          <p>iOS app screens for a fashion retailer — product browsing, cart and checkout flow.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="port-card">
+        <div class="accent-bar bar-ui"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#34323d"/>
+            <rect x="40" y="40" width="320" height="220" rx="8" fill="#1F1E24" stroke="rgba(78,205,196,0.18)" stroke-width="1.5"/>
+            <rect x="40" y="40" width="90" height="220" rx="8" fill="#2A2832"/>
+            <rect x="52" y="60" width="66" height="10" rx="3" fill="rgba(78,205,196,0.2)"/>
+            <rect x="52" y="80" width="50" height="8" rx="3" fill="rgba(244,239,227,0.08)"/>
+            <rect x="52" y="96" width="60" height="8" rx="3" fill="rgba(244,239,227,0.06)"/>
+            <rect x="52" y="112" width="44" height="8" rx="3" fill="rgba(244,239,227,0.06)"/>
+            <rect x="150" y="58" width="196" height="14" rx="3" fill="rgba(78,205,196,0.15)"/>
+            <rect x="150" y="82" width="160" height="8" rx="3" fill="rgba(244,239,227,0.07)"/>
+            <rect x="150" y="98" width="140" height="8" rx="3" fill="rgba(244,239,227,0.05)"/>
+          </svg>
+          <span class="thumb-label">Your design here</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-ui">Web App</span>
+          <h3>Admin Panel Redesign</h3>
+          <p>From cluttered legacy UI to a clean, fast admin experience with a unified design system.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="port-card">
+        <div class="accent-bar bar-ui"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#1F1E24"/>
+            <rect x="50" y="50" width="300" height="200" rx="8" fill="#2A2832" stroke="rgba(78,205,196,0.15)" stroke-width="1"/>
+            <rect x="50" y="50" width="300" height="36" rx="8" fill="#34323d"/>
+            <rect x="50" y="76" width="300" height="10" rx="0" fill="#34323d"/>
+            <rect x="70" y="104" width="120" height="80" rx="6" fill="rgba(78,205,196,0.1)" stroke="rgba(78,205,196,0.2)" stroke-width="1"/>
+            <rect x="210" y="104" width="120" height="80" rx="6" fill="rgba(78,205,196,0.07)" stroke="rgba(78,205,196,0.15)" stroke-width="1"/>
+            <rect x="70" y="200" width="260" height="30" rx="6" fill="rgba(78,205,196,0.18)"/>
+          </svg>
+          <span class="thumb-label">Your design here</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-ui">Landing Page</span>
+          <h3>Conversion Landing Page</h3>
+          <p>High-converting landing page design with A/B test variant — 38% uplift on sign-ups.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="port-card">
+        <div class="accent-bar bar-ui"></div>
+        <div class="thumb">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="300" fill="#2A2832"/>
+            <rect x="60" y="80" width="280" height="140" rx="10" fill="#1F1E24" stroke="rgba(78,205,196,0.2)" stroke-width="1.5"/>
+            <circle cx="200" cy="150" r="40" fill="rgba(78,205,196,0.12)" stroke="rgba(78,205,196,0.25)" stroke-width="1.5"/>
+            <rect x="180" y="140" width="40" height="20" rx="4" fill="rgba(78,205,196,0.3)"/>
+          </svg>
+          <span class="thumb-label">Your design here</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag tag-ui">Design System</span>
+          <h3>Component Library</h3>
+          <p>Figma component library with 80+ components, tokens and documentation for dev handoff.</p>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <h2>Like what you see? Let's make something together.</h2>
+    <p>Tell us about your project and we'll come back with a plan.</p>
+    <a href="mailto:hello@03pixelstudio.com" class="btn-primary">hello@03pixelstudio.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand"><img src="logo.png" alt="03 Pixel Studio"> 03 Pixel Studio</div>
+    <div class="foot-links">
+      <a href="index.html#services">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div>© 2026 03 Pixel Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.port-section');
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.tab;
+
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      sections.forEach(s => {
+        s.classList.toggle('visible', s.id === 'tab-' + target);
+      });
+
+      // Scroll to below sticky nav
+      const tabBar = document.querySelector('.tab-bar');
+      const offset = tabBar.getBoundingClientRect().bottom + window.scrollY;
+      window.scrollTo({ top: offset - 10, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>

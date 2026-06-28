@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>03 Pixel Studio — 360° Marketing Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#2A2832;
+    --charcoal-2:#34323d;
+    --cream:#FFF8EC;
+    --paper:#FFFCF6;
+    --gold:#F2B33C;
+    --gold-deep:#D9941E;
+    --coral:#FFCB66;
+    --teal:#B97A1F;
+    --purple:#8A8790;
+    --ink:#3F3E42;
+    --bg:#15141A;
+    --surface:#1F1E24;
+    --text:#F4EFE3;
+    --muted:#A6A1AC;
+    --line: rgba(244,239,227,0.12);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(21,20,26,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{height:38px;width:auto;}
+  .brand span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;}
+  .navlinks{display:flex;gap:30px;font-weight:600;font-size:0.95rem;}
+  .navlinks a{position:relative;padding:4px 0;color:var(--text);}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--gold);transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--gold);color:var(--charcoal);padding:10px 20px;border-radius:100px;
+    font-weight:700;font-size:0.9rem;
+  }
+  .nav-cta:hover{background:var(--gold-deep);}
+  .navlinks, .nav-cta{display:flex;}
+  @media (max-width:760px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:90px 0 60px;
+    background:
+      radial-gradient(circle at 85% 10%, rgba(242,179,60,0.18), transparent 45%),
+      radial-gradient(circle at 5% 80%, rgba(217,148,30,0.14), transparent 45%),
+      var(--bg);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--gold-deep);background:rgba(242,179,60,0.16);
+    padding:7px 14px;border-radius:100px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.2vw, 4.1rem);
+    line-height:1.04;font-weight:700;
+  }
+  .hero h1 .accent{color:var(--coral);}
+  .hero h1 .accent2{color:var(--teal);}
+  .hero p.lead{
+    margin-top:22px;font-size:1.12rem;color:var(--muted);max-width:480px;line-height:1.6;
+  }
+  .hero-actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold);color:var(--charcoal);padding:15px 28px;border-radius:100px;
+    font-weight:700;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .btn-primary:hover{background:var(--gold-deep);transform:translateY(-2px);}
+  .btn-ghost{
+    border:2px solid var(--text);padding:13px 26px;border-radius:100px;font-weight:700;
+    transition:all .2s ease;color:var(--text);
+  }
+  .btn-ghost:hover{background:var(--text);color:var(--bg);}
+
+  /* pixel-art "03" display signature */
+  .hero-grid{perspective:1200px;}
+  .pixel-panel{
+    position:relative;width:360px;height:360px;margin:0 auto;
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,0.5);
+    background-image:radial-gradient(rgba(244,239,227,0.07) 1px, transparent 1px);
+    background-size:16px 16px;
+    transform-style:preserve-3d;will-change:transform;
+    transition:transform .25s ease-out;
+  }
+  .pixel-panel::before{
+    content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,0.55) 100%);
+  }
+  .pixel-panel::after{
+    content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 2px, transparent 4px);
+    opacity:0.5;mix-blend-mode:overlay;
+  }
+  .pixel-grid{
+    position:absolute;inset:0;display:grid;
+    grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(7,1fr);
+    padding:64px 42px;gap:5px;
+  }
+  .pixel-cell{border-radius:3px;background:transparent;transition:background .4s ease, box-shadow .4s ease;}
+  .pixel-cell.on{background:var(--gold);box-shadow:0 0 12px rgba(242,179,60,0.55);animation:pixglow 2.4s ease-in-out infinite;}
+  .pixel-cell.flicker{animation:pixflicker 2.8s ease-in-out infinite;}
+  @keyframes pixglow{
+    0%,100%{box-shadow:0 0 8px rgba(242,179,60,0.4);}
+    50%{box-shadow:0 0 18px rgba(242,179,60,0.85);}
+  }
+  @keyframes pixflicker{
+    0%,100%{background:transparent;}
+    45%{background:transparent;}
+    50%{background:rgba(244,239,227,0.16);}
+    55%{background:transparent;}
+  }
+  .scanline{
+    position:absolute;left:0;top:-50px;width:100%;height:50px;z-index:3;
+    background:linear-gradient(180deg, transparent, rgba(242,179,60,0.22), transparent);
+    animation:scan 3.8s linear infinite;pointer-events:none;
+  }
+  @keyframes scan{from{top:-50px;}to{top:100%;}}
+  .pixel-caret{
+    position:absolute;bottom:16px;right:20px;width:14px;height:26px;z-index:3;
+    background:var(--gold);border-radius:2px;animation:caretblink 1s steps(1) infinite;
+  }
+  @keyframes caretblink{50%{opacity:0;}}
+  .pixel-label{
+    position:absolute;bottom:18px;left:22px;z-index:3;font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  @keyframes pixelReveal{
+    from{filter:blur(8px) contrast(0.4);opacity:0;transform:scale(1.03);}
+    to{filter:none;opacity:1;transform:scale(1);}
+  }
+  .hero h1{animation:pixelReveal .9s steps(6) both;}
+
+  /* ambient floating pixels around the panel */
+  .ambient-pixel{
+    position:absolute;border-radius:2px;background:var(--gold);
+    opacity:0.55;pointer-events:none;
+  }
+  .ap1{width:10px;height:10px;top:-18px;left:14%;animation:driftA 7s ease-in-out infinite;}
+  .ap2{width:7px;height:7px;bottom:6%;left:-16px;background:var(--coral);animation:driftB 9s ease-in-out infinite;}
+  .ap3{width:9px;height:9px;top:18%;right:-16px;background:var(--teal);animation:driftA 8s ease-in-out infinite reverse;}
+  .ap4{width:6px;height:6px;bottom:-16px;right:18%;animation:driftB 6.5s ease-in-out infinite;}
+  @keyframes driftA{
+    0%,100%{transform:translate(0,0);opacity:0.5;}
+    50%{transform:translate(10px,-14px);opacity:0.9;}
+  }
+  @keyframes driftB{
+    0%,100%{transform:translate(0,0);opacity:0.4;}
+    50%{transform:translate(-10px,12px);opacity:0.85;}
+  }
+
+  /* ---------- LOGO STRIP ---------- */
+  .strip{
+    background:var(--ink);color:var(--cream);padding:18px 0;overflow:hidden;
+  }
+  .strip-track{
+    display:flex;gap:60px;white-space:nowrap;
+    animation:marquee 22s linear infinite;
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;
+    letter-spacing:0.02em;opacity:0.85;
+  }
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .strip-track span{display:flex;align-items:center;gap:10px;}
+  .strip-track span::before{content:"◆";color:var(--gold);font-size:0.7rem;}
+
+  /* ---------- SERVICES (the 360 idea explained) ---------- */
+  .section{padding:90px 0;}
+  .section-head{max-width:620px;margin-bottom:50px;}
+  .kicker{
+    font-weight:700;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:12px;display:block;
+  }
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.7rem);font-weight:700;line-height:1.15;}
+  .section-head p{color:var(--muted);margin-top:16px;font-size:1.05rem;line-height:1.6;}
+
+  .service-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .service-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 26px;position:relative;overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,0.35);}
+  .service-num{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:0.85rem;
+    color:var(--muted);margin-bottom:18px;display:block;
+  }
+  .service-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--text);}
+  .service-card p{color:var(--muted);font-size:0.95rem;line-height:1.55;margin:0;}
+  .service-card .swatch{
+    position:absolute;top:0;left:0;width:100%;height:5px;
+  }
+  .s1 .swatch{background:var(--gold);}
+  .s2 .swatch{background:var(--coral);}
+  .s3 .swatch{background:var(--teal);}
+  .s4 .swatch{background:var(--purple);}
+  .s5 .swatch{background:var(--gold-deep);}
+  .s6 .swatch{background:var(--coral);}
+
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta{
+    background: linear-gradient(135deg, var(--gold) 0%, var(--coral) 100%);
+    padding:80px 0;text-align:center;color:var(--ink);
+  }
+  .cta h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;max-width:680px;margin:0 auto;}
+  .cta p{margin-top:14px;font-size:1.05rem;opacity:0.85;}
+  .cta .btn-primary{margin-top:30px;background:var(--charcoal);color:var(--cream);}
+  .cta .btn-primary:hover{background:#000;}
+
+  footer{
+    background:var(--ink);color:rgba(255,248,236,0.6);padding:40px 0;font-size:0.9rem;
+  }
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  .foot-brand{display:flex;align-items:center;gap:10px;color:var(--cream);font-weight:700;}
+  .foot-brand img{height:30px;}
+  .foot-links{display:flex;gap:22px;}
+  .foot-links a:hover{color:var(--gold);}
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .pixel-panel{order:-1;width:300px;height:300px;}
+    .service-grid, .grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:600px){
+    .service-grid, .grid{grid-template-columns:1fr;}
+    .pixel-panel{width:260px;height:260px;}
+    .pixel-grid{padding:46px 30px;gap:4px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <img src="logo.png" alt="03 Pixel Studio logo">
+    </div>
+    <div class="navlinks">
+      <a href="index.html#services">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <a href="index.html#contact" class="nav-cta">Start a project</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> 360° Marketing Solutions</div>
+      <h1>One studio. <span class="accent">Every</span> angle <span class="accent2">covered.</span></h1>
+      <p class="lead">03 Pixel Studio builds brands, websites, campaigns and content under one roof — so nothing falls through the cracks between agencies.</p>
+      <div class="hero-actions">
+        <a href="portfolio.html" class="btn-primary">See our work →</a>
+        <a href="#contact" class="btn-ghost">Get a quote</a>
+      </div>
+    </div>
+
+    <div class="pixel-panel" id="pixelPanel">
+      <div class="ambient-pixel ap1"></div>
+      <div class="ambient-pixel ap2"></div>
+      <div class="ambient-pixel ap3"></div>
+      <div class="ambient-pixel ap4"></div>
+      <div class="scanline"></div>
+      <div class="pixel-grid" id="pixelGrid"></div>
+      <div class="pixel-caret"></div>
+      <div class="pixel-label" id="pixelLabel">03 / Pixel Studio</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO / TRUST STRIP -->
+<div class="strip">
+  <div class="strip-track">
+    <span>Branding</span><span>Social Media</span><span>Web Design</span><span>Ad Campaigns</span><span>Content</span><span>SEO &amp; Growth</span>
+    <span>Branding</span><span>Social Media</span><span>Web Design</span><span>Ad Campaigns</span><span>Content</span><span>SEO &amp; Growth</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">What we do</span>
+      <h2>Six disciplines, working as one circle.</h2>
+      <p>We call it 360° marketing because your brand's story shouldn't change depending on who's telling it. Every service below talks to the others.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card s1"><div class="swatch"></div><span class="service-num">01</span><h3>Brand Identity</h3><p>Logos, color systems and guidelines that hold up across every touchpoint.</p></div>
+      <div class="service-card s2"><div class="swatch"></div><span class="service-num">02</span><h3>Social Media</h3><p>Content calendars, reels and community management that actually get watched.</p></div>
+      <div class="service-card s3"><div class="swatch"></div><span class="service-num">03</span><h3>Web Design &amp; Dev</h3><p>Fast, responsive websites built to convert visitors into customers.</p></div>
+      <div class="service-card s4"><div class="swatch"></div><span class="service-num">04</span><h3>Ad Campaigns</h3><p>Performance-driven Meta, Google &amp; YouTube campaigns with real reporting.</p></div>
+      <div class="service-card s5"><div class="swatch"></div><span class="service-num">05</span><h3>Content &amp; Photo/Video</h3><p>Shoots, edits and copy that make your product look like it costs more.</p></div>
+      <div class="service-card s6"><div class="swatch"></div><span class="service-num">06</span><h3>SEO &amp; Growth</h3><p>Technical SEO and growth experiments that compound month over month.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>Got a brand that needs the full 360°?</h2>
+    <p>Tell us where you are and where you want to be — we'll map the rest.</p>
+    <a href="mailto:info.03pixelstudio@gmail.com" class="btn-primary">info.03pixelstudio@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="foot-brand"><img src="logo.png" alt="03 Pixel Studio"></div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>© 2026 03 Pixel Studio. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Render pixel-art into the hero grid, morphing between "03" and "360"
+  (function(){
+    const d0 = [[0,1,1,1,0],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[1,0,0,0,1],[0,1,1,1,0]];
+    const d3 = [[1,1,1,1,0],[0,0,0,0,1],[0,0,0,0,1],[0,1,1,1,0],[0,0,0,0,1],[0,0,0,0,1],[1,1,1,1,0]];
+    const rows = 7, cols = 11;
+
+    const bitmap03 = [];
+    for(let r=0;r<rows;r++) bitmap03.push([...d0[r], 0, ...d3[r]]);
+
+    // 3-col x 5-row numerals for "360", padded to 7 rows
+    const n3 = [[1,1,1],[0,0,1],[1,1,1],[0,0,1],[1,1,1]];
+    const n6 = [[1,1,1],[1,0,0],[1,1,1],[1,0,1],[1,1,1]];
+    const n0 = [[1,1,1],[1,0,1],[1,0,1],[1,0,1],[1,1,1]];
+    const blankRow = new Array(cols).fill(0);
+    const bitmap360 = [blankRow];
+    for(let r=0;r<5;r++) bitmap360.push([...n3[r], 0, ...n6[r], 0, ...n0[r]]);
+    bitmap360.push(blankRow);
+
+    const grid = document.getElementById('pixelGrid');
+    const cells = [];
+    bitmap03.forEach(row=>{
+      row.forEach(bit=>{
+        const cell = document.createElement('div');
+        cell.className = 'pixel-cell' + (bit ? ' on' : '');
+        grid.appendChild(cell);
+        cells.push(cell);
+      });
+    });
+
+    function flatten(bitmap){ return bitmap.flat(); }
+    const flat03 = flatten(bitmap03);
+    const flat360 = flatten(bitmap360);
+
+    function applyBitmap(flatBits){
+      cells.forEach((cell, i)=>{
+        cell.classList.toggle('on', !!flatBits[i]);
+      });
+    }
+
+    function refreshFlicker(){
+      const offCells = cells.filter(c=>!c.classList.contains('on'));
+      cells.forEach(c=>c.classList.remove('flicker'));
+      offCells.sort(()=>Math.random()-0.5).slice(0,7).forEach((cell,i)=>{
+        cell.classList.add('flicker');
+        cell.style.animationDelay = (i*0.35)+'s';
+      });
+    }
+    refreshFlicker();
+
+    let showing03 = true;
+    const label = document.getElementById('pixelLabel');
+    setInterval(()=>{
+      showing03 = !showing03;
+      applyBitmap(showing03 ? flat03 : flat360);
+      label.textContent = showing03 ? '03 / Pixel Studio' : '360° / Full-circle marketing';
+      setTimeout(refreshFlicker, 420);
+    }, 3400);
+
+    // subtle mouse-tracked tilt
+    const panel = document.getElementById('pixelPanel');
+    const hero = document.querySelector('.hero');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    hero.addEventListener('mousemove', (e)=>{
+      const r = panel.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      panel.style.transform = `rotateY(${px*14}deg) rotateX(${-py*14}deg)`;
+    });
+    hero.addEventListener('mouseleave', ()=>{
+      panel.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  })();
+</script>
+
+</body>
+</html>
